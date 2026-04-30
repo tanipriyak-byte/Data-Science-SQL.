@@ -1,0 +1,59 @@
+--create database class;
+--Create Database class;
+--CReaTE DaTaBase Class;
+--use class;
+--Drop Database class;
+--create table courses1(course_id int not null, course_name char(30),course_faculty char(40), course_credit int);
+--drop table courses1;
+--insert into courses(student) values ('sahil');
+--select course_name as name, course_faculty from courses
+
+--select distinct course_faculty from courses;
+--delete  from courses where course_id=3;
+--select * from courses;
+--select * from courses where not course_faculty = 'khushboo'and not course_id = 3;
+--select * from courses where course_faculty='sahil' and (course_id=1 or course_id = 3);
+--update courses set course_faculty='ashish' where course_id = 4;
+--select * from courses where course_id between 2 and 4;
+--select count (distinct course_faculty) from courses;
+--select top 1* from courses where course_id =1 or course_id = 2
+--alter table courses drop column student 
+--select course_id from courses where course_faculty in ('khushboo','sahil');
+--select * from courses where course_name like '%s'
+--create table courses1(id int not null, name char(30),faculty char(40), credit int)
+--insert into courses1(id,name,faculty,credit) values (11,'R-prog','Sahil',2)
+--select * from courses1;
+--select course_faculty, course_name from courses union select faculty, name from courses1
+--select count(id) as no_of_courses_taken, faculty from courses1 where faculty like'khushboo%' group by faculty  having count(id) >1;
+--create table Students_data(id int not null, name char(30),subject char(40), marks int, primary key (id))
+--insert into students_data(id,name,subject,marks) values (3,'khush','mysql',50)
+--drop table students_data
+--select * from students_data
+--select name, subject, marks, case when marks>=85 then 'A'
+--when marks>=70 and marks<85 then 'B'
+--else 'C'
+--end as grades
+--from students_data
+--delete from students_data where name='khush'
+--select * from courses
+--select * from courses1
+--select * from students_data
+--select a.course_id, a.course_name, a.course_faculty, b.name, b.marks, b.subject from courses as a inner join students_data as b on a.course_id = b.id;
+--select a.course_id, a.course_name, a.course_faculty, b.name, b.marks, b.subject from courses as a left join students_data as b on a.course_id = b.id;
+--select a.course_id, a.course_name, a.course_faculty, b.name, b.marks, b.subject from courses as a right join students_data as b on a.course_id = b.id;
+--select a.course_id, a.course_name, a.course_faculty, b.name, b.marks, b.subject from courses as a full join students_data as b on a.course_id = b.id;
+--select a.course_id, a.course_name, b.course_id, b.course_name from courses as a, courses as b where a.course_id = b.course_id and a.course_name = b.course_name;
+--create database C_patients
+--use C_patients
+--create table patient_details(UHID varchar(30), patient_name char(40), age tinyint, sex char(10), disorder varchar(30), patient_doctorID varchar(30), primary key (UHID));
+--insert into patient_details(UHID, patient_name,age,sex, disorder, patient_doctorID) values ('MM04','seema',35, 'female','endometrial_cancer','MM04_2323');
+--select * from patient_details
+--create table specimen_details (UHID varchar(30),specimen_number varchar(20), Date_of_Collection Date, Type_of_sample varchar(20), primary key (specimen_number), foreign key (UHID) references patient_details (UHID));
+--insert into specimen_details(UHID, specimen_number, Date_of_Collection, Type_of_Sample) values ('MM04','04','2021-06-02','gall_bladder');
+--select * from specimen_details
+--select * from biopsy_details
+--select * from doctor_details
+--create table biopsy_details (UHID varchar(30),biopsy_number varchar(20),site_of_biopsy varchar(20), improvement varchar(5), primary key (biopsy_number), foreign key (UHID) references patient_details(UHID));
+--insert into biopsy_details (UHID, biopsy_number, site_of_biopsy, improvement) values ('MM04','B/04','bladder_tissue','no')
+--create table doctor_details (UHID varchar(30), Patient_DoctorID varchar (40), DoctorID varchar(30),Doctor_name char(40),primary key(Patient_doctorID), foreign key (UHID) references Patient_details(UHID));
+--insert into doctor_details (UHID, Patient_DoctorID, DoctorID, Doctor_name) values ('MM04','MM04_2323','2323','shreya')
